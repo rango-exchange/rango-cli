@@ -21,12 +21,12 @@ export const HOSTED_MCP_URL: string = "";
  * time it runs, and `npx skills add <SKILLS_REPO>` installs the same files. A
  * move of that repository means changing this line and releasing.
  */
-export const SKILLS_REPO = "Anttarress/rango-skills";
+export const SKILLS_REPO = "rango-exchange/rango-skills";
 export const SKILLS_INDEX_URL = `https://raw.githubusercontent.com/${SKILLS_REPO}/main/skills/index.json`;
 
 export const DOCS_URL = "https://docs.rango.exchange";
 export const DISCORD_URL = "https://discord.gg/q3EngGyTrZ";
-export const REPO_URL = "https://github.com/Anttarress/rango-cli";
+export const REPO_URL = "https://github.com/rango-exchange/rango-cli";
 
 export enum ExitCode {
   Success = 0,

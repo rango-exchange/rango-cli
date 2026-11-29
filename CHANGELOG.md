@@ -21,11 +21,11 @@
   `local`, `hosted` or `unknown`, and `server` (formerly `launch`) is what setup would register.
   Per agent, `skill` is now `missing`, `outdated`, `current` or `unknown` (it was a boolean),
   and `skills` says where the skills come from and the state of the shared folder.
-- The skills moved to their own repository, https://github.com/Anttarress/rango-skills, which
+- The skills moved to their own repository, https://github.com/rango-exchange/rango-skills, which
   is their only copy; this repository no longer has a `skills/` folder. `rango agent setup`
   downloads them from there each time it runs, reports an installed copy as out of date when
   the repository has a newer one, and when the download fails stops with exit code 5 before
-  writing anything (`--mcp-only` does not need them). `npx skills add Anttarress/rango-skills`
+  writing anything (`--mcp-only` does not need them). `npx skills add rango-exchange/rango-skills`
   installs the same files without the CLI.
 - `rango agent setup` offers "Install Rango skills" (or `--client shared`), which writes to
   the shared `.agents/skills` folder in the project or the home folder, as `stripe agent

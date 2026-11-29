@@ -145,7 +145,7 @@ for the local server:
 ### The skills
 
 The skills are not part of this CLI. They live in their own repository,
-[Anttarress/rango-skills](https://github.com/Anttarress/rango-skills): `SKILL.md`
+[rango-exchange/rango-skills](https://github.com/rango-exchange/rango-skills): `SKILL.md`
 is what an agent loads (flows, approvals, speed versus cost, tracking and
 recovery, errors, a pre-signing checklist), and `references/REFERENCE.md` is the
 REST reference with code samples that it reads only when writing code.
@@ -157,7 +157,7 @@ says so and writes nothing, and `--mcp-only` sets up the MCP server alone.
 Without the CLI the same skills install with:
 
 ```bash
-npx skills add Anttarress/rango-skills
+npx skills add rango-exchange/rango-skills
 ```
 
 Setup copies the skills into each agent's own skills folder. Two more options:
@@ -208,7 +208,7 @@ skills name against the CLI. CI does that on every change here and once a day.
 ## Development
 
 ```bash
-git clone https://github.com/Anttarress/rango-cli.git && cd rango-cli
+git clone https://github.com/rango-exchange/rango-cli.git && cd rango-cli
 pnpm install
 pnpm build          # dist/rango.js, one self-contained file
 node dist/rango.js basic chains

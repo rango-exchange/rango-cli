@@ -18,7 +18,7 @@ jobs:
       - name: Check out the skills, to test what they name against this CLI
         uses: actions/checkout@v4
         with:
-          repository: Anttarress/rango-skills
+          repository: rango-exchange/rango-skills
           path: rango-skills
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
