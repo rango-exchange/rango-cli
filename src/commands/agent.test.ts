@@ -204,7 +204,7 @@ describe("agent setup menu", () => {
     prompt.mockResolvedValueOnce(["codex"]);
     const r = await atTerminal(["agent", "setup"]);
     expect(r.code).toBe(0);
-    expect(prompt.mock.calls[0]?.[0].title).toBe("Select agents to set up with Rango:");
+    expect(prompt.mock.calls[0]?.[0].title).toBe("Select agents to set up with Rango MCP:");
     expect(offered()).toEqual([
       { value: "cursor", label: "Cursor", detail: "not set up", selected: true },
       { value: "codex", label: "Codex", detail: "not set up", selected: true },
