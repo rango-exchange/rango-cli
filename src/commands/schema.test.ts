@@ -161,6 +161,12 @@ describe("rango schema", () => {
     },
   );
 
+  it("lists --json among its own options, where a reader of its help looks for it", async () => {
+    const help = (await run(["schema", "help"])).stdout;
+    expect(help).toMatch(/^ {2}--depth <n> +Levels of nested output fields to show/m);
+    expect(help).toMatch(/^ {2}--json +Print JSON Schema instead of the table, even on a terminal$/m);
+  });
+
   it("rejects an operation it does not know and a depth that is not a count", async () => {
     const unknown = await run(["schema", "nope"]);
     expect(unknown.code).toBe(2);

@@ -16,7 +16,7 @@ import { configureOutput } from "./output.js";
 const ESC = String.fromCharCode(27);
 const UP = `${ESC}[A`;
 const DOWN = `${ESC}[B`;
-const TITLE = "Select agents to set up with Rango:";
+const TITLE = "Select agents to set up with Rango MCP:";
 
 const items: ReadonlyArray<CheckboxItem<string>> = [
   { value: "claude-code", label: "Claude Code", detail: "not set up", selected: true },
@@ -229,7 +229,7 @@ describe("renderCheckbox", () => {
     expect(renderCheckbox(TITLE, items, initialCheckboxState(items), 100)).toEqual([
       "╭───────────────────────────────────────────────────────────────────╮",
       "│                                                                   │",
-      "│  Select agents to set up with Rango:                              │",
+      "│  Select agents to set up with Rango MCP:                          │",
       "│                                                                   │",
       "│  ▶ [✔] Claude Code            not set up                          │",
       "│    [·] Cursor                 already set up                      │",
@@ -271,7 +271,7 @@ describe("renderCheckbox", () => {
 
   it("drops the box, packs the rows and wraps the hint when the window is too narrow", () => {
     expect(renderCheckbox(TITLE, items, initialCheckboxState(items), 40)).toEqual([
-      "Select agents to set up with Rango:",
+      "Select agents to set up with Rango MCP:",
       "",
       "▶ [✔] Claude Code not set up",
       "  [·] Cursor      already set up",

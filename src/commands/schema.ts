@@ -217,6 +217,8 @@ export function registerSchemaCommand(program: Command): void {
     .addOption(
       new Option("--depth <n>", "Levels of nested output fields to show").argParser(parseDepth).default(1),
     )
+    // The program-wide --json is the one that takes effect; it is repeated here so this command's help lists it.
+    .option("--json", "Print JSON Schema instead of the table, even on a terminal")
     .addHelpText(
       "after",
       "\nExamples:\n  $ rango schema basic quote\n  $ rango schema main_best_route\n  $ rango schema basic swap --depth 2\n  $ rango schema main create-tx --json",

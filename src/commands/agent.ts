@@ -551,7 +551,7 @@ others read in a project.`,
                 divider: "OR",
               };
               picked = await checkboxPrompt<Target>({
-                title: "Select agents to set up with Rango:",
+                title: "Select agents to set up with Rango MCP:",
                 items: [
                   ...agents.map((c, i) => ({
                     value: c.id as Target,
