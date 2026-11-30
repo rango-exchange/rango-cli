@@ -67,7 +67,7 @@ export type McpTarget = { kind: "hosted"; url: string } | { kind: "local"; comma
 export function mcpLaunch(): { command: string; args: string[] } {
   return which("rango")
     ? { command: "rango", args: ["mcp"] }
-    : { command: "npx", args: ["-y", "@rango-dev/cli", "mcp"] };
+    : { command: "npx", args: ["-y", "@rango-exchange/cli", "mcp"] };
 }
 
 /**

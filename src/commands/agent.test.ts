@@ -16,7 +16,7 @@ vi.mock("../core/interactive.js", () => ({
 }));
 
 const HOSTED = "https://mcp.rango.test/mcp";
-const LOCAL = { command: "npx", args: ["-y", "@rango-dev/cli", "mcp"] };
+const LOCAL = { command: "npx", args: ["-y", "@rango-exchange/cli", "mcp"] };
 
 let home: string;
 let savedHome: string | undefined;
@@ -41,7 +41,7 @@ afterEach(() => {
 
 describe("agent setup", () => {
   it("launches the local server through npx when rango is not on PATH", () => {
-    expect(mcpLaunch()).toEqual({ command: "npx", args: ["-y", "@rango-dev/cli", "mcp"] });
+    expect(mcpLaunch()).toEqual({ command: "npx", args: ["-y", "@rango-exchange/cli", "mcp"] });
   });
 
   it("status reports detection without writing anything", async () => {
@@ -73,7 +73,7 @@ describe("agent setup", () => {
     expect(r.code).toBe(0);
     const config = JSON.parse(readFileSync(join(home, ".cursor", "mcp.json"), "utf8"));
     expect(config.mcpServers.other).toEqual({ command: "x" });
-    expect(config.mcpServers.rango).toEqual({ command: "npx", args: ["-y", "@rango-dev/cli", "mcp"] });
+    expect(config.mcpServers.rango).toEqual({ command: "npx", args: ["-y", "@rango-exchange/cli", "mcp"] });
     expect(existsSync(join(home, ".cursor", "skills", "rango", "SKILL.md"))).toBe(true);
     const again = JSON.parse((await run(["agent", "setup", "--client", "cursor", "-y"])).stdout);
     expect(again.results.map((x: { result: string }) => x.result).join(" ")).toMatch(/left unchanged/);
@@ -87,7 +87,7 @@ describe("agent setup", () => {
     const toml = readFileSync(join(home, ".codex", "config.toml"), "utf8");
     expect(toml).toMatch(/^model = "o3"/);
     expect(toml).toMatch(
-      /\[mcp_servers\.rango\]\ncommand = "npx"\nargs = \["-y", "@rango-dev\/cli", "mcp"\]/,
+      /\[mcp_servers\.rango\]\ncommand = "npx"\nargs = \["-y", "@rango-exchange\/cli", "mcp"\]/,
     );
     expect(existsSync(join(home, ".codex", "skills", "rango", "SKILL.md"))).toBe(false);
     await run(["agent", "setup", "--client", "codex", "-y", "--mcp-only"]);
@@ -120,7 +120,7 @@ describe("agent setup", () => {
     const r = await run(["agent", "setup", "--client", "claude-code", "-y", "--mcp-only"]);
     expect(r.code).toBe(0);
     expect(JSON.parse(r.stdout).results[0].result).toMatch(
-      /claude mcp add --scope user rango -- npx -y @rango-dev\/cli mcp/,
+      /claude mcp add --scope user rango -- npx -y @rango-exchange\/cli mcp/,
     );
   });
 
@@ -280,7 +280,7 @@ describe("agent setup menu", () => {
     expect(r.code).toBe(0);
     expect(r.stdout.split("\n")).toEqual([
       "⚠ Claude Code: claude not found on PATH. Register the server yourself:",
-      "  claude mcp add --scope user rango -- npx -y @rango-dev/cli mcp",
+      "  claude mcp add --scope user rango -- npx -y @rango-exchange/cli mcp",
       "",
       "Set your API key next: rango auth set <key>",
     ]);
@@ -446,10 +446,10 @@ describe("agent setup with a hosted MCP server", () => {
     expect(results(again.stdout).match(/left unchanged/g)).toHaveLength(2);
 
     const toLocal = await setup("--local");
-    expect(results(toLocal.stdout).match(/now points to npx -y @rango-dev\/cli mcp/g)).toHaveLength(2);
+    expect(results(toLocal.stdout).match(/now points to npx -y @rango-exchange\/cli mcp/g)).toHaveLength(2);
     expect(cursorConfig().mcpServers).toEqual({ other: { command: "x" }, rango: LOCAL });
     expect(codexConfig()).toBe(
-      `${others}\n[mcp_servers.rango]\ncommand = "npx"\nargs = ["-y", "@rango-dev/cli", "mcp"]\n`,
+      `${others}\n[mcp_servers.rango]\ncommand = "npx"\nargs = ["-y", "@rango-exchange/cli", "mcp"]\n`,
     );
   });
 
@@ -514,7 +514,7 @@ describe("agent setup with a hosted MCP server", () => {
     expect(withUrl.server).toEqual({ kind: "hosted", url: HOSTED });
 
     const text = (await run(["agent", "setup", "--status", "--no-color"], { tty: true })).stdout;
-    expect(text).toMatch(/^Setup registers the local server: npx -y @rango-dev\/cli mcp/);
+    expect(text).toMatch(/^Setup registers the local server: npx -y @rango-exchange\/cli mcp/);
     expect(text).toMatch(/cursor +detected +mcp: local server +skill: not installed/);
     expect(text).toContain(`mcp: ${HOSTED}`);
     expect(existsSync(join(home, ".cursor", "skills"))).toBe(false);

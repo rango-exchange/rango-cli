@@ -1,5 +1,5 @@
 {
-  "name": "@rango-dev/cli",
+  "name": "@rango-exchange/cli",
   "version": "0.1.0",
   "description": "CLI for the Rango Exchange cross-chain swap & bridge aggregation API",
   "homepage": "https://github.com/rango-exchange/rango-cli",

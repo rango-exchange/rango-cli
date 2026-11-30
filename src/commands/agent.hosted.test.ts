@@ -53,6 +53,6 @@ describe("agent setup once the hosted MCP server has a URL", () => {
 
   it("--local still registers the server this CLI runs on the machine", async () => {
     await run(["agent", "setup", "--local", "-y"]);
-    expect(rango()).toEqual({ command: "npx", args: ["-y", "@rango-dev/cli", "mcp"] });
+    expect(rango()).toEqual({ command: "npx", args: ["-y", "@rango-exchange/cli", "mcp"] });
   });
 });

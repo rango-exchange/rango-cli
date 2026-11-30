@@ -9,12 +9,12 @@ dozens of DEXs and bridges. Built for people at a terminal and for AI agents in 
 subprocess: tables on a TTY, JSON when piped, stable exit codes, one dependency.
 
 ```bash
-npm install -g @rango-dev/cli
+npm install -g @rango-exchange/cli
 rango auth set <your-api-key>
 rango basic quote --from BSC.BNB --to ETH.USDC--0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 --amount 100000000000000000
 ```
 
-Or without installing: `npx @rango-dev/cli basic chains`.
+Or without installing: `npx @rango-exchange/cli basic chains`.
 
 ## API key
 
